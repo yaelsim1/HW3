@@ -92,7 +92,12 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+		int maxDegree = Math.max(this.getDegree(), polynomial.getDegree());
+		double[] sumCoeffs = new double[maxDegree + 1];
+		for (int i = 0; i <= maxDegree; i++) {
+			sumCoeffs[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(sumCoeffs);
 	}
 
 	/*
@@ -102,7 +107,11 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		// TODO (Question 3): implement
-		return null;
+		double[] multipliedCoeffs = new double[this.getDegree() + 1];
+		for (int i = 0; i <= this.getDegree(); i++) {
+			multipliedCoeffs[i] = this.getCoefficient(i) * a;
+		}
+		return new Polynomial(multipliedCoeffs);
 	}
 
 	/*
